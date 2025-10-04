@@ -2,6 +2,7 @@ package com.example.demo.services;
 
 
 import java.sql.Date;
+import java.util.Optional;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -38,6 +39,7 @@ public class AuthenticationService {
         user.setFullName(input.getFullName());
         user.setEmail(input.getEmail());
         user.setPassword(passwordEncoder.encode(input.getPassword()));
+        user.setImages(Optional.ofNullable(user.getImages()).orElse(""));
         return userRepository.save(user);
     }
 
